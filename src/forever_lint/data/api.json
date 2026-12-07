@@ -1,15 +1,15 @@
 {
  "schema": 1,
- "generated": "2026-11-05",
+ "generated": "2026-12-07",
  "forever": {
   "version": "1.60.1",
-  "build": 70532,
+  "build": 71139,
   "interface": 16001,
   "project": {
    "name": "WOW_PROJECT_CAMELOT",
    "id": 18
   },
-  "ui_source": "1.60.1 (70790)"
+  "ui_source": "1.60.1 (71309)"
  },
  "classic_era": {
   "version": "1.15.9",
@@ -212,6 +212,7 @@
   "ActionButtonUtil.HideAllQuickKeybindButtonHighlights",
   "ActionButtonUtil.IsExtraActionButtonDisabled",
   "ActionButtonUtil.IsSpellOnAnyActiveMkbActionBar",
+  "ActionButtonUtil.OverrideStatusForUnplacedSpell",
   "ActionButtonUtil.SetAllQuickKeybindButtonHighlights",
   "ActionButtonUtil.ShowAllActionButtonGrids",
   "ActionButtonUtil.ShowAllQuickKeybindButtonHighlights",
@@ -808,6 +809,7 @@
   "C_ActionBar.IsEquippedGearOutfitAction",
   "C_ActionBar.IsHarmfulAction",
   "C_ActionBar.IsHelpfulAction",
+  "C_ActionBar.IsHighestSpellRank",
   "C_ActionBar.IsInterruptAction",
   "C_ActionBar.IsItemAction",
   "C_ActionBar.IsMacroActionWithShowTooltip",
@@ -1187,6 +1189,7 @@
   "C_BattleNet.GetAccountInfoByGUID",
   "C_BattleNet.GetAccountInfoByID",
   "C_BattleNet.GetCustomTitleFriendName",
+  "C_BattleNet.GetDefaultTitleWhisperTarget",
   "C_BattleNet.GetFriendAccountInfo",
   "C_BattleNet.GetFriendGameAccountInfo",
   "C_BattleNet.GetFriendInviteInfo",
@@ -1199,6 +1202,7 @@
   "C_BattleNet.IsBattleNetFriendsListEnabled",
   "C_BattleNet.IsBattleNetFriendsListSupported",
   "C_BattleNet.IsFriendTagSupportedForCurrentGameType",
+  "C_BattleNet.IsGameAccountOnSameRealm",
   "C_BattleNet.SearchFriends",
   "C_BattleNet.SendGameData",
   "C_BattleNet.SendTitleFriendInviteByName",
@@ -2406,7 +2410,8 @@
   "C_GameRules.IsSelfFoundAllowed",
   "C_GameRules.IsStandard",
   "C_GameRules.IsWoWHack",
-  "C_GameRules.SetForeverExperiencePreset",
+  "C_GameRules.SetForeverExperiencePresetPostLogin",
+  "C_GameRules.SetForeverExperiencePresetPreLogin",
   "C_GameRules.SetSDHDToggleValue",
   "C_GamepadTargeting.Disable",
   "C_GamepadTargeting.Enable",
@@ -3475,6 +3480,7 @@
   "C_Mail.CanCheckInbox",
   "C_Mail.GetCraftingOrderMailInfo",
   "C_Mail.HasInboxMoney",
+  "C_Mail.IsCODEnabled",
   "C_Mail.IsCommandPending",
   "C_Mail.SetOpeningAll",
   "C_MajorFactions.GetCurrentRenownLevel",
@@ -3862,6 +3868,7 @@
   "C_PetInfo.GetPetUIModelSceneID",
   "C_PetInfo.GetSpellForPetAction",
   "C_PetInfo.IsPetActionPassive",
+  "C_PetInfo.IsPetOrderMoveToPending",
   "C_PetInfo.PetAbandon",
   "C_PetInfo.PetAssistMode",
   "C_PetInfo.PetRename",
@@ -5051,6 +5058,7 @@
   "C_TradeSkillUI.GetTradeSkillListLink",
   "C_TradeSkillUI.GetTradeSkillTexture",
   "C_TradeSkillUI.HasFavoriteOrderRecipes",
+  "C_TradeSkillUI.HasNoReagentCost",
   "C_TradeSkillUI.IsAnyRecipeFromSource",
   "C_TradeSkillUI.IsDataSourceChanging",
   "C_TradeSkillUI.IsEnchantTargetValid",
@@ -6132,6 +6140,7 @@
   "ChatFrameUtil.GetAuctionHouseNotificationText",
   "ChatFrameUtil.GetChannelColor",
   "ChatFrameUtil.GetChannelShortcutName",
+  "ChatFrameUtil.GetCharacterWhisperTargetIfTitleFriend",
   "ChatFrameUtil.GetChatCategory",
   "ChatFrameUtil.GetChatFocusOverride",
   "ChatFrameUtil.GetChatFrame",
@@ -7009,6 +7018,7 @@
   "CreateFramePoolCollection",
   "CreateFrameWithOptions",
   "CreateFromMixins",
+  "CreateHDSDToggleOptions",
   "CreateIndexRangeDataProvider",
   "CreateInterpolator",
   "CreateKeyChordString",
@@ -8367,6 +8377,7 @@
   "GetHighlightedNumberDifferenceString",
   "GetHitModifier",
   "GetHomePartyInfo",
+  "GetHonorableKillsHeaderTextID",
   "GetIconForRole",
   "GetIconForRoleEnum",
   "GetInboxHeaderInfo",
@@ -8645,6 +8656,7 @@
   "GetParryChanceFromAttribute",
   "GetPartyAssignment",
   "GetPartyCategoryFromChannelType",
+  "GetPartyInviteString",
   "GetPartyLFGBackfillInfo",
   "GetPartyLFGID",
   "GetPendingGlyphName",
@@ -8862,6 +8874,7 @@
   "GetTalentInfoByID",
   "GetTalentInfoBySpecialization",
   "GetTalentLink",
+  "GetTalentMicroButton",
   "GetTalentTierInfo",
   "GetTargetTradeCurrency",
   "GetTargetTradeMoney",
@@ -9438,11 +9451,13 @@
   "IsSpellKnownOrOverridesKnown",
   "IsSpellValidForPendingGlyph",
   "IsStackableAction",
+  "IsStarterTalentTutorialEnabled",
   "IsStealthed",
   "IsStoryQuest",
   "IsSubmerged",
   "IsSummonConfirmationDialogVisible",
   "IsSwimming",
+  "IsTalentTutorialEnabled",
   "IsTargetLoose",
   "IsTestBuild",
   "IsThreatWarningEnabled",
@@ -9743,6 +9758,7 @@
   "MainMenuBarPerformanceBarFrame_UseDetailedTooltip",
   "MainMenuMicroButton_AreAlertsEnabled",
   "MainMenuMicroButton_GetAlertPriority",
+  "MainMenuMicroButton_GetPlayerSpellsAlertButtons",
   "MainMenuMicroButton_HideAlert",
   "MainMenuMicroButton_Init",
   "MainMenuMicroButton_SetAlertsEnabled",
@@ -11480,6 +11496,7 @@
   "SetPVPAFKQueryDelaySeconds",
   "SetPVPRoles",
   "SetPaperDollBackground",
+  "SetPaperDollBackgroundOverlayAlpha",
   "SetPartyAssignment",
   "SetPlayerInteractionConditions",
   "SetPortraitTexture",
@@ -11557,7 +11574,6 @@
   "ShouldDisplayStoryModeTooltipInSocialFrame",
   "ShouldRestedXpBarDisplayWhenOverflowing",
   "ShouldShowArenaParty",
-  "ShouldShowBattlePetIcon",
   "ShouldShowExpansionUpgradeBanner",
   "ShouldShowFollowerAbilityBorder",
   "ShouldShowILevelInFollowerList",
@@ -11635,9 +11651,14 @@
   "SmartNavigation_AddJumpNavigationOverride",
   "SmartNavigation_CallOutgoingDirNavigationCallbacks",
   "SmartNavigation_CanFocusFrame",
+  "SmartNavigation_ClearDirectionBufferThresholdInDirection",
+  "SmartNavigation_ClearDirectionBufferThresholds",
   "SmartNavigation_ClearIgnoreStatus",
   "SmartNavigation_ClearJumpNavigationOverrides",
   "SmartNavigation_ClearJumpNavigationOverridesInDirection",
+  "SmartNavigation_ClearOutgoingNavigationCallbacks",
+  "SmartNavigation_GetCustomCursorAnchorPointForFrame",
+  "SmartNavigation_GetDirectionBufferThreshold",
   "SmartNavigation_GetNavigationOverrideFrame",
   "SmartNavigation_IsCurrentButtonClickable",
   "SmartNavigation_IsFrameBlockingSmartNavClick",
@@ -11660,7 +11681,6 @@
   "SmartNavigation_SetButtonFrame",
   "SmartNavigation_SetCustomCursorAnchorPointForFrame",
   "SmartNavigation_SetDirectionBufferThreshold",
-  "SmartNavigation_SetReturnFrameFocusButton",
   "SmartNavigation_ShouldScrollFrameMaintainPreviousButtonOnScroll",
   "SmartNavigation_UseVerticalCursorForFrame",
   "SocialQueueUtil_GetHeaderName",
@@ -11887,6 +11907,7 @@
   "SubZoneText_OnLoad",
   "SubmitRequiredGuildRename",
   "SubscriptionInterstitial_LoadUI",
+  "SubscriptionInterstitial_ShowSubscriptionPeriod",
   "SubstituteChatMessageBeforeSend",
   "SummonRandomCritter",
   "SupportsClipCursor",
@@ -12282,6 +12303,7 @@
   "TruncatedButton_OnSizeChanged",
   "TruncatedTooltipScript_OnEnter",
   "TruncatedTooltipScript_OnLeave",
+  "TryAddHonorColumn",
   "TryShowAnimaDiversionFrame",
   "TryShowCovenantPreviewFrame",
   "TryUseActionButton",
@@ -14216,8 +14238,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "AcceptArenaTeam": {
@@ -14252,42 +14273,42 @@
   },
   "AccountStoreUtil.AddCurrencyTotalTooltip": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccountStoreUtil.CloseStaticPopups": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccountStoreUtil.FormatCurrencyDisplay": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccountStoreUtil.FormatCurrencyDisplayWithWarning": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccountStoreUtil.IsCurrencyAtWarningThreshold": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccountStoreUtil.SetAccountStoreShown": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccountStoreUtil.ShowDisabledItemInfoTooltip": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccountStoreUtil.ToggleAccountStore": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "AccumulateIf": {
@@ -14754,8 +14775,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -14763,8 +14783,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -14772,8 +14791,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -14781,8 +14799,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -14790,8 +14807,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -16709,9 +16725,29 @@
     "history"
    ]
   },
+  "BNet_GetAccountNameForDisplay": {
+   "in": [
+    "live"
+   ]
+  },
+  "BNet_GetBattleTagForDisplay": {
+   "in": [
+    "live"
+   ]
+  },
+  "BNet_GetBattleTagSelfForDisplay": {
+   "in": [
+    "live"
+   ]
+  },
   "BNet_GetClientTexture": {
    "in": [
     "history"
+   ]
+  },
+  "BNet_GetNameForDisplayByFriendLevel": {
+   "in": [
+    "live"
    ]
   },
   "BackpackButton_OnClick": {
@@ -17931,6 +17967,36 @@
     "history"
    ]
   },
+  "C_ActionBar.EnableActionCombatActionRangeCheck": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_ActionBar.EnterActionButton": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_ActionBar.GetSpellTypeRestrictionForAction": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_ActionBar.GetWoWHackUltimateProgressPercent": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_ActionBar.LeaveActionButton": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_ActionBar.SpellMatchesActionSpellTypeRestriction": {
+   "in": [
+    "live"
+   ]
+  },
   "C_AlliedRaces.ClearAlliedRaceDetailsGiver": {
    "in": [
     "history"
@@ -17941,6 +18007,11 @@
     "classic_era",
     "classic_anniversary",
     "classic"
+   ]
+  },
+  "C_AreaPoiInfo.MarkAreaPOISeen": {
+   "in": [
+    "live"
    ]
   },
   "C_ArrowCalloutManager.HideWorldLootObjectCallout": {
@@ -18062,9 +18133,49 @@
     "history"
    ]
   },
+  "C_CatalogShop.BypassAchievementRequirement": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_CatalogShop.ConfirmVCProductPurchase": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_CatalogShop.GetSelectionGroupInfo": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_CatalogShop.IsFinishedLoadingVirtualCurrencies": {
+   "in": [
+    "live"
+   ]
+  },
   "C_CatalogShop.OpenCatalogShopInteraction": {
    "in": [
     "history"
+   ]
+  },
+  "C_CatalogShop.OpenCatalogShopInteractionFromRewards": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_CatalogShop.PurchaseProductWithSelectedProducts": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_CatalogShop.ShouldDisplayUsesTemporaryCharactersWarningText": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_CatalogShop.ValidateOverrideShopInteraction": {
+   "in": [
+    "live"
    ]
   },
   "C_ChallengeMode.GetChallengeBestTime": {
@@ -18371,6 +18482,11 @@
     "history"
    ]
   },
+  "C_CurrencyInfo.GetVcBalanceForTalebound": {
+   "in": [
+    "live"
+   ]
+  },
   "C_Cursor.DropCursorCommunitiesStream": {
    "in": [
     "history"
@@ -18409,6 +18525,46 @@
   "C_Debug.ViewInDebugWindow": {
    "in": [
     "history"
+   ]
+  },
+  "C_DelvesUI.GetActiveTieredEntranceProgress": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_DelvesUI.HasActiveTale": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_DelvesUI.IsPartyLeaderInTaleInstance": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_DelvesUI.RequestClearActiveTale": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_DistrictUtils.GetAvailableSuperDistricts": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_DistrictUtils.GetCurrentSuperDistrictInfo": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_DistrictUtils.GetSuperDistrictInfo": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_DuelInfo.GetDuelerInfo": {
+   "in": [
+    "live"
    ]
   },
   "C_DurationUtil.GetCurrentTime": {
@@ -18618,6 +18774,21 @@
     "history"
    ]
   },
+  "C_GameModeExpBar.GetCurrentLevel": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameModeExpBar.GetCurrentXP": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameModeExpBar.GetMaxXPForLevel": {
+   "in": [
+    "live"
+   ]
+  },
   "C_GameModeManager.GetCurrentGameMode": {
    "in": [
     "history"
@@ -18641,6 +18812,41 @@
   "C_GameModeManager.IsFeatureEnabled": {
    "in": [
     "history"
+   ]
+  },
+  "C_GameRules.AlreadyShownOnce": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameRules.GetActiveGameModeForSplashScreen": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameRules.GetActiveGameModeRecIdForSplashScreen": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameRules.IsAccountKeyBindingsEnabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameRules.IsRewardsShopEnabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameRules.SetAlreadyShownOnce": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_GameRules.ShouldShowGameModeSplashScreen": {
+   "in": [
+    "live"
    ]
   },
   "C_Garrison.GetMissionInfo": {
@@ -18810,6 +19016,11 @@
     "classic_era:deprecated"
    ]
   },
+  "C_LFGInfo.LeaveInstanceBySpell": {
+   "in": [
+    "live"
+   ]
+  },
   "C_LFGList.GetActivityInfo": {
    "in": [
     "history"
@@ -18879,6 +19090,26 @@
   "C_LFGuildInfo.GetRecruitingGuildTabardInfo": {
    "in": [
     "history"
+   ]
+  },
+  "C_LegacySystem.GetCurrentLegacyPoints": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_LegacySystem.GetLegacyRewardTrackData": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_LegacySystem.GetLegacyRewardTrackLevels": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_LegacySystem.GetLegacyRewardTrackRewardsForLevel": {
+   "in": [
+    "live"
    ]
   },
   "C_LegendaryCrafting.GetRuneforgePowersByClassAndSpec": {
@@ -19002,6 +19233,16 @@
   "C_Map.IsMapValidForNavBarDropDown": {
    "in": [
     "history"
+   ]
+  },
+  "C_MawBuffs.GetMawBuff": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_MawBuffs.HasAnyMawBuffs": {
+   "in": [
+    "live"
    ]
   },
   "C_Minimap.GetObjectIconTextureCoords": {
@@ -19137,6 +19378,11 @@
    ]
   },
   "C_PaperDollInfo.CanCursorCanGoInSlot": {
+   "in": [
+    "history"
+   ]
+  },
+  "C_PartyInfo.CanPromoteToLeader": {
    "in": [
     "live"
    ]
@@ -19633,6 +19879,21 @@
     "history"
    ]
   },
+  "C_ScribeUI.GetClassInfoFromClassID": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_ScribeUI.GetCurrClassID": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_ScribeUI.SetCurrClassID": {
+   "in": [
+    "live"
+   ]
+  },
   "C_Seasons.GetActiveSeason": {
    "in": [
     "classic_era",
@@ -19817,6 +20078,11 @@
     "history"
    ]
   },
+  "C_Spell.GetConfirmationPromptHideOnEscape": {
+   "in": [
+    "live"
+   ]
+  },
   "C_Spell.GetMawPowerRarityStringAndBorderAtlasBySpellID": {
    "in": [
     "history"
@@ -19864,6 +20130,16 @@
     "history"
    ]
   },
+  "C_StorePublic.IsRewardsShopEnabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_StorePublic.IsRewardsShopOverrideEnabled": {
+   "in": [
+    "live"
+   ]
+  },
   "C_TableUtil.FindIndexedMismatch": {
    "in": [
     "classic_era",
@@ -19896,9 +20172,19 @@
     "history"
    ]
   },
+  "C_Texture.GetBestTitleIconVersion": {
+   "in": [
+    "live"
+   ]
+  },
   "C_Texture.GetCraftingReagentQualityChatIcon": {
    "in": [
     "history"
+   ]
+  },
+  "C_TooltipInfo.GetMawBuff": {
+   "in": [
+    "live"
    ]
   },
   "C_TooltipInfo.GetQuestLogRewardSpell": {
@@ -20423,9 +20709,39 @@
     "history"
    ]
   },
+  "C_VoiceChat.IsPartyLeaderInVoiceChat": {
+   "in": [
+    "live"
+   ]
+  },
   "C_WeeklyRewards.GetWeeklyRewardTextureKit": {
    "in": [
     "history"
+   ]
+  },
+  "C_WoWHackAppearance.GetPlayerAuraSpellVisualKitIDs": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_WoWHackCharacterStats.AddPendingStatPointsFromConfig": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_WoWHackCharacterStats.ClearPendingStatPoints": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_WoWHackCharacterStats.GetStatPointsBySpellID": {
+   "in": [
+    "live"
+   ]
+  },
+  "C_WoWHackCharacterStats.GetStatPointsChangeBySpellID": {
+   "in": [
+    "live"
    ]
   },
   "C_WorldLootObject.GetCurrentWorldLootObjectSwapInventoryType": {
@@ -21099,6 +21415,41 @@
     "classic_era:deprecated"
    ]
   },
+  "CatalogShopUtil.GetAtlasByCurrencyCode": {
+   "in": [
+    "live"
+   ]
+  },
+  "CatalogShopUtil.GetOverrideTargetActor": {
+   "in": [
+    "live"
+   ]
+  },
+  "CatalogShopUtil.GetSelectedCurrencyCode": {
+   "in": [
+    "live"
+   ]
+  },
+  "CatalogShopUtil.GetVCMarkupByCurrencyCode": {
+   "in": [
+    "live"
+   ]
+  },
+  "CatalogShopUtil.GetVCMarkupByProductInfo": {
+   "in": [
+    "live"
+   ]
+  },
+  "CatalogShopUtil.IsValidVC": {
+   "in": [
+    "live"
+   ]
+  },
+  "CatalogShopUtil.VCTopUpFrameEnabled": {
+   "in": [
+    "live"
+   ]
+  },
   "ChallengeModeAlertFrame_SetUp": {
    "in": [
     "classic_era",
@@ -21434,6 +21785,11 @@
     "history"
    ]
   },
+  "ChatConfigChannelSettings_UpdateAvailableChannels": {
+   "in": [
+    "live"
+   ]
+  },
   "ChatConfigFrameToggleChatButton_OnClick": {
    "in": [
     "classic_era",
@@ -21454,7 +21810,8 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic"
+    "classic",
+    "live"
    ],
    "ui": true
   },
@@ -21649,6 +22006,41 @@
   "ChatFrameMenu_UpdateAnchorPoint": {
    "in": [
     "history"
+   ]
+  },
+  "ChatFrameUtil.GetDecoratedSenderNameForFrame": {
+   "in": [
+    "live"
+   ]
+  },
+  "ChatFrameUtil.GetDecoratedSenderNameInternal": {
+   "in": [
+    "live"
+   ]
+  },
+  "ChatFrameUtil.GetMaskedMessageDisplayText": {
+   "in": [
+    "live"
+   ]
+  },
+  "ChatFrameUtil.GetWhisperDisplayName": {
+   "in": [
+    "live"
+   ]
+  },
+  "ChatFrameUtil.IsMaskingEnabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "ChatFrameUtil.RefreshMaskedChat": {
+   "in": [
+    "live"
+   ]
+  },
+  "ChatFrameUtil.RefreshMaskedChatFrame": {
+   "in": [
+    "live"
    ]
   },
   "ChatFrame_ActivateCombatMessages": {
@@ -22009,9 +22401,24 @@
     "history"
    ]
   },
+  "CinematicFrame_OnGamePadButtonDown": {
+   "in": [
+    "live"
+   ]
+  },
   "CinematicFrame_OnShow": {
    "in": [
     "history"
+   ]
+  },
+  "CinematicFrame_RegisterForTransition": {
+   "in": [
+    "live"
+   ]
+  },
+  "CinematicFrame_SetupGamepad": {
+   "in": [
+    "live"
    ]
   },
   "ClassNameplateBarDeathKnightRuneButton_OnLoad": {
@@ -22464,7 +22871,7 @@
   },
   "CollectionsJournal_CheckAndDisplayHeirloomsTab": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "CollectionsMicroButton_OnClick": {
@@ -22636,8 +23043,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -22645,8 +23051,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -22662,8 +23067,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -22671,8 +23075,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -22680,8 +23083,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -22689,8 +23091,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -24549,7 +24950,8 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic"
+    "classic",
+    "live"
    ],
    "ui": true
   },
@@ -26604,8 +27006,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -26613,8 +27014,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -26622,8 +27022,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -26631,8 +27030,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -26780,8 +27178,7 @@
   },
   "FormatProfession": {
    "in": [
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "FormateFullDateWithoutYear": {
@@ -27242,34 +27639,79 @@
     "history"
    ]
   },
+  "GameRulesUtil.IsAnyChatControlledByEditMode": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.IsCharacterFrameEnabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.IsChatFrameControlledByEditMode": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.ScribeMicroButtonDisabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.SeparateSpellBookAndTalentFrame": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.SharedSpellAndTalentMicroButtonDisabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.ShouldShowZoneTextAboveMiniMap": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.ShowGameModeExperienceBar": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.SpellBookMicroButtonDisabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "GameRulesUtil.TalentMicroButtonDisabled": {
+   "in": [
+    "live"
+   ]
+  },
   "GameTimeFrame_OnClick": {
    "in": [
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "GameTimeFrame_OnEnter": {
    "in": [
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "GameTimeFrame_OnEvent": {
    "in": [
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "GameTimeFrame_OnLoad": {
    "in": [
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "GameTimeFrame_OnUpdate": {
    "in": [
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "GameTimeFrame_Update": {
@@ -28796,6 +29238,11 @@
     "history"
    ]
   },
+  "GenericTraitUtil.SetDefaultLayout": {
+   "in": [
+    "live"
+   ]
+  },
   "GetAbandonQuestItems": {
    "use": [
     "C_QuestLog.GetAbandonQuestItems"
@@ -29642,6 +30089,11 @@
     "classic"
    ]
   },
+  "GetDuelerInfoOverride": {
+   "in": [
+    "live"
+   ]
+  },
   "GetDungeonInfo": {
    "use": [
     "C_LFGInfo.GetDungeonInfo"
@@ -29807,6 +30259,16 @@
   "GetFullRaidList": {
    "in": [
     "history"
+   ]
+  },
+  "GetGameFamily": {
+   "in": [
+    "live"
+   ]
+  },
+  "GetGameType": {
+   "in": [
+    "live"
    ]
   },
   "GetGenderAtlas": {
@@ -30325,6 +30787,11 @@
     "classic_era",
     "classic_anniversary",
     "classic"
+   ]
+  },
+  "GetMeleeHitChanceTakenModifier": {
+   "in": [
+    "live"
    ]
   },
   "GetMeleeMissChance": {
@@ -30846,8 +31313,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "GetPetHappiness": {
@@ -34597,8 +35063,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34606,8 +35071,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34615,8 +35079,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34624,8 +35087,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34658,8 +35120,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34667,8 +35128,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34676,8 +35136,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34685,22 +35144,20 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
   "InspectFrame_OnUpdate": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "InspectFrame_UnitChanged": {
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34708,8 +35165,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34810,8 +35266,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34819,8 +35274,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34828,8 +35282,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34837,8 +35290,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -34846,8 +35298,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -36646,8 +37097,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -36655,8 +37105,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -36664,8 +37113,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -37060,7 +37508,7 @@
   },
   "KioskFrame_HandlePlayerEnteringWorld": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "KnowledgeBase_ArticleOnClick": {
@@ -38240,6 +38688,11 @@
     "live"
    ]
   },
+  "LFGListEntryCreation_GetVoiceMode": {
+   "in": [
+    "live"
+   ]
+  },
   "LFGListEntryCreation_IsAutoCreateMode": {
    "in": [
     "classic",
@@ -38366,6 +38819,11 @@
   "LFGListEntryCreation_SetTitleFromActivityInfo": {
    "in": [
     "classic",
+    "live"
+   ]
+  },
+  "LFGListEntryCreation_SetVoiceMode": {
+   "in": [
     "live"
    ]
   },
@@ -39201,6 +39659,26 @@
     "history"
    ]
   },
+  "LFGVoiceChatUtil.GetDefaultVoiceMode": {
+   "in": [
+    "live"
+   ]
+  },
+  "LFGVoiceChatUtil.GetVoiceModeLabel": {
+   "in": [
+    "live"
+   ]
+  },
+  "LFGVoiceChatUtil.SetupVoiceModeDropdown": {
+   "in": [
+    "live"
+   ]
+  },
+  "LFGVoiceChatUtil.UpdateLeaderVoiceProvider": {
+   "in": [
+    "live"
+   ]
+  },
   "LFG_BuildSelectedEntriesList": {
    "in": [
     "classic",
@@ -39754,6 +40232,11 @@
   "LevelUpDisplay_UpdateCurrentPetLevel": {
    "in": [
     "history"
+   ]
+  },
+  "LinkUtil.IsDressUpLink": {
+   "in": [
+    "live"
    ]
   },
   "LoadAddOn": {
@@ -40490,8 +40973,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -40499,8 +40981,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -40508,22 +40989,20 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
   "MailFrame_RefreshInbox": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "MailFrame_UpdateTrialState": {
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -40771,8 +41250,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -41146,6 +41624,11 @@
     "classic"
    ]
   },
+  "MinimapUtil.UpdateInsetForFrame": {
+   "in": [
+    "live"
+   ]
+  },
   "Minimap_OnClick": {
    "in": [
     "classic_era",
@@ -41477,6 +41960,16 @@
     "history"
    ]
   },
+  "MountListItem_CreateContextMenu": {
+   "in": [
+    "live"
+   ]
+  },
+  "MountListItem_IsCollected": {
+   "in": [
+    "live"
+   ]
+  },
   "MountOptionsMenu_Init": {
    "in": [
     "history"
@@ -41601,6 +42094,21 @@
   "NPE_CheckTutorials": {
    "in": [
     "history"
+   ]
+  },
+  "NameMaskingUtil.GetNameMaskingCVar": {
+   "in": [
+    "live"
+   ]
+  },
+  "NameMaskingUtil.IsMaskingEnabled": {
+   "in": [
+    "live"
+   ]
+  },
+  "NameMaskingUtil.MaskName": {
+   "in": [
+    "live"
    ]
   },
   "Nameplate_CastBar_AdjustPosition": {
@@ -41951,15 +42459,14 @@
   },
   "OpenMailFrame_IsValidMailID": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "OpenMailFrame_OnHide": {
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -41967,8 +42474,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -41976,8 +42482,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -41985,8 +42490,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -41994,8 +42498,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -42003,8 +42506,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -42012,8 +42514,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -43258,8 +43759,7 @@
   },
   "PaperDollFrame_SidebarTab_OnEnter": {
    "in": [
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "PaperDollFrame_UpdateInventoryFixupComplete": {
@@ -45493,37 +45993,37 @@
   },
   "ProfessionsBookFrame_OnEvent": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "ProfessionsBookFrame_OnHide": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "ProfessionsBookFrame_OnLoad": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "ProfessionsBookFrame_OnShow": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "ProfessionsBookFrame_PlayCloseSound": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "ProfessionsBookFrame_PlayOpenSound": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "ProfessionsBookFrame_Update": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "ProfessionsCrafterOrders_LoadUI": {
@@ -45697,12 +46197,12 @@
   },
   "QuestLogPopupDetailFrame_IsShowingQuest": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "QuestLogPopupDetailFrame_OnHide": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "QuestLogPopupDetailFrame_OnLoad": {
@@ -45712,12 +46212,12 @@
   },
   "QuestLogPopupDetailFrame_Show": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "QuestLogPopupDetailFrame_Update": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "QuestLogQuests_AddQuestButton": {
@@ -47194,6 +47694,11 @@
     "history"
    ]
   },
+  "RegisterStreamerMode": {
+   "in": [
+    "live"
+   ]
+  },
   "RemixArtifactTutorialUI_LoadUI": {
    "in": [
     "live"
@@ -48300,8 +48805,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ],
    "ui": true
   },
@@ -48441,8 +48945,7 @@
    "in": [
     "classic_era",
     "classic_anniversary",
-    "classic",
-    "live"
+    "classic"
    ]
   },
   "SetBarberShopAlternateFormFrame": {
@@ -49251,6 +49754,11 @@
    ],
    "ui": true
   },
+  "SmartNavigation_SetClampedCursorRotationForFrame": {
+   "in": [
+    "live"
+   ]
+  },
   "SmartShow": {
    "in": [
     "classic_era",
@@ -49546,12 +50054,12 @@
   },
   "SocialUIUtil.GetBattleNetFriendTagInterestsUIOrder": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "SocialUIUtil.GetBattleNetFriendTagRoleUIOrder": {
    "in": [
-    "live"
+    "history"
    ]
   },
   "Social_GetShareAchievementLink": {
@@ -51881,7 +52389,16 @@
   },
   "ToyBox_UpdateProgressBar": {
    "in": [
-    "classic",
+    "classic"
+   ]
+  },
+  "ToySpellButton_HasFanFare": {
+   "in": [
+    "live"
+   ]
+  },
+  "ToySpellButton_Unwrap": {
+   "in": [
     "live"
    ]
   },
@@ -52227,6 +52744,11 @@
     "classic_era",
     "classic_anniversary",
     "classic"
+   ]
+  },
+  "TurnOrActionToggle": {
+   "in": [
+    "live"
    ]
   },
   "TutorialFrame_CheckIntro": {
@@ -57686,6 +58208,7 @@
   "PET_JOURNAL_PET_RESTORED",
   "PET_JOURNAL_PET_REVOKED",
   "PET_JOURNAL_TRAP_LEVEL_SET",
+  "PET_ORDER_MOVE_TO_PENDING_CHANGED",
   "PET_SPECIALIZATION_CHANGED",
   "PET_STABLE_CLOSED",
   "PET_STABLE_FAVORITES_UPDATED",
@@ -57910,6 +58433,7 @@
   "SELF_RES_SPELL_CHANGED",
   "SEND_MAIL_COD_CHANGED",
   "SEND_MAIL_MONEY_CHANGED",
+  "SETTINGS_HEADER_TEXT_UPDATE",
   "SETTINGS_LOADED",
   "SETTINGS_PANEL_OPEN",
   "SET_SEEN_PRODUCTS",
@@ -58348,6 +58872,7 @@
   "ZONE_CHANGED_NEW_AREA"
  ],
  "events_removed": [
+  "ACTION_COMBAT_ACTION_RANGE_CHECK_UPDATE",
   "ARENA_REGISTRAR_CLOSED",
   "ARENA_REGISTRAR_SHOW",
   "ARENA_REGISTRAR_UPDATE",
@@ -58358,6 +58883,7 @@
   "AUCTION_ITEM_LIST_UPDATE",
   "AUCTION_OWNED_LIST_UPDATE",
   "BATTLETAG_INVITE_SHOW",
+  "COMMODITY_PRICE_UNAVAILABLE_SELF_FOUND",
   "CONFIRM_BARBERS_CHOICE",
   "CORPSE_POSITION_UPDATE",
   "CRAFT_CLOSE",
@@ -58365,11 +58891,11 @@
   "CRAFT_UPDATE",
   "ENGRAVING_MODE_CHANGED",
   "ENGRAVING_TARGETING_MODE_CHANGED",
-  "EXTERNAL_EVENT_LAUNCH_URL_FAILED",
   "FORGE_MASTER_CLOSED",
   "FORGE_MASTER_ITEM_CHANGED",
   "FORGE_MASTER_OPENED",
   "FORGE_MASTER_SET_ITEM",
+  "GAME_MODE_EXP_BAR_DATA_UPDATED",
   "GLYPH_ADDED",
   "GLYPH_REMOVED",
   "GLYPH_UPDATED",
@@ -58390,14 +58916,19 @@
   "QUEST_CHOICE_CLOSE",
   "QUEST_CHOICE_UPDATE",
   "RUNE_UPDATED",
+  "SCRIBE_CLASS_CHANGED",
+  "SECURE_TRANSFER_CONFIRM_VC_PRODUCT_PURCHASE",
   "SUPER_TRACKED_QUEST_CHANGED",
   "TALENT_GROUP_ROLE_CHANGED",
+  "TALE_RUN_CLEAR_RESULT",
   "TRADE_SKILL_FILTER_UPDATE",
   "TRADE_SKILL_UPDATE",
+  "ULTIMATE_PROGRESS_CHANGED",
   "UNIQUE_QUEST_CHOICE_UPDATE",
   "UNIT_HEALTH_FREQUENT",
   "UPDATE_TRADESKILL_RECAST",
-  "VIEWED_TRANSMOG_OUTFIT_SLOT_WEAPON_OPTION_CHANGED"
+  "VIEWED_TRANSMOG_OUTFIT_SLOT_WEAPON_OPTION_CHANGED",
+  "WOW_HACK_STAT_POINTS_CHANGED"
  ],
  "events_restricted": {
   "COMBAT_LOG_APPLY_FILTER_SETTINGS": [
